@@ -1,0 +1,49 @@
+# PHASE 2 — LiteLLM router configuration.
+# The app talks to aliases (light / fast / best); this file maps them to real
+# models with an Ollama local fallback so MyAlter degrades gracefully offline.
+model_list:
+  # ── light: trivial rewrites, short answers ─────────────────────────────
+  - model_name: light
+    litellm_params:
+      model: anthropic/claude-haiku-4-5-20251001
+      api_key: os.environ/ANTHROPIC_API_KEY
+  - model_name: light
+    litellm_params:
+      model: ollama/llama3.2:3b
+      api_base: http://host.docker.internal:11434
+
+  # ── fast: everyday tasks ───────────────────────────────────────────────
+  - model_name: fast
+    litellm_params:
+      model: anthropic/claude-sonnet-5
+      api_key: os.environ/ANTHROPIC_API_KEY
+  - model_name: fast
+    litellm_params:
+      model: ollama/qwen2.5:14b
+      api_base: http://host.docker.internal:11434
+
+  # ── best: long context, reasoning, vision (screenshot path) ──────────
+  - model_name: best
+    litellm_params:
+      model: anthropic/claude-opus-4-8
+      api_key: os.environ/ANTHROPIC_API_KEY
+  - model_name: best
+    litellm_params:
+      model: ollama/llama3.2-vision:11b
+      api_base: http://host.docker.internal:11434
+
+litellm_settings:
+  num_retries: 2
+  request_timeout: 120
+  # Try cloud first, fall back to the Ollama entry of the same alias on failure.
+  allowed_fails: 1
+  fallbacks:
+    - light: [fast]
+    - fast: [best]
+
+router_settings:
+  routing_strategy: simple-shuffle
+  enable_pre_call_checks: true
+
+general_settings:
+  master_key: sk-myalter # matches MYALTER_ROUTER_KEY default in ActionRunner.swift

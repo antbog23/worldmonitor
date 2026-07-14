@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://myalter.local/schemas/action.schema.json",
+  "title": "MyAlter Action",
+  "description": "PHASE 4 — One entry in the JSON action library: a reusable prompt template the app exposes as a quick action.",
+  "type": "object",
+  "required": ["id", "title", "prompt"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$",
+      "description": "Stable kebab-case identifier."
+    },
+    "title": {
+      "type": "string",
+      "description": "Menu label shown in the prompt panel."
+    },
+    "description": {
+      "type": "string"
+    },
+    "prompt": {
+      "type": "string",
+      "description": "Template. Placeholders: {selection} (selected text), {context} (visible window text), {input} (user-typed text)."
+    },
+    "tier": {
+      "type": "string",
+      "enum": ["light", "fast", "best"],
+      "default": "fast",
+      "description": "LiteLLM router alias to use. Vision contexts always escalate to 'best'."
+    },
+    "insert": {
+      "type": "string",
+      "enum": ["replace-selection", "append", "clipboard", "show-only"],
+      "default": "show-only",
+      "description": "What to do with the result: auto-insert over the selection, append after it, copy to clipboard, or just display."
+    },
+    "requiresSelection": {
+      "type": "boolean",
+      "default": false
+    },
+    "hotkey": {
+      "type": "string",
+      "description": "Optional additional global hotkey, e.g. \"opt+shift+r\"."
+    }
+  }
+}

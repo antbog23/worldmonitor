@@ -1,0 +1,58 @@
+{
+  "$schema": "./action.schema.json#",
+  "actions": [
+    {
+      "id": "fix-grammar",
+      "title": "Fix grammar & spelling",
+      "prompt": "Fix the grammar, spelling, and punctuation of the following text. Preserve tone, formatting, and meaning. Output ONLY the corrected text.\n\n{selection}",
+      "tier": "light",
+      "insert": "replace-selection",
+      "requiresSelection": true
+    },
+    {
+      "id": "rewrite-professional",
+      "title": "Rewrite professionally",
+      "prompt": "Rewrite the following text in a clear, professional tone. Keep it about the same length. Output ONLY the rewritten text.\n\n{selection}",
+      "tier": "light",
+      "insert": "replace-selection",
+      "requiresSelection": true
+    },
+    {
+      "id": "summarize-window",
+      "title": "Summarize this window",
+      "prompt": "Summarize the key points of the following content in 3-5 bullet points:\n\n{context}",
+      "tier": "fast",
+      "insert": "show-only"
+    },
+    {
+      "id": "reply-draft",
+      "title": "Draft a reply",
+      "prompt": "The user is looking at this conversation/email:\n\n{context}\n\nDraft a reply that says: {input}\n\nMatch the tone of the thread. Output ONLY the reply text.",
+      "tier": "fast",
+      "insert": "clipboard"
+    },
+    {
+      "id": "explain-code",
+      "title": "Explain selected code",
+      "prompt": "Explain what this code does, then note any bugs or edge cases:\n\n{selection}",
+      "tier": "fast",
+      "insert": "show-only",
+      "requiresSelection": true
+    },
+    {
+      "id": "extract-action-items",
+      "title": "Extract action items",
+      "prompt": "Extract all action items from the following content as a Markdown checklist with owners and due dates where mentioned:\n\n{context}",
+      "tier": "best",
+      "insert": "clipboard"
+    },
+    {
+      "id": "translate-english",
+      "title": "Translate to English",
+      "prompt": "Translate the following text to natural English. Output ONLY the translation.\n\n{selection}",
+      "tier": "light",
+      "insert": "replace-selection",
+      "requiresSelection": true
+    }
+  ]
+}

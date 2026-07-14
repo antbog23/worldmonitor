@@ -1,0 +1,18 @@
+# PHASE 3 — Option A: whisper.cpp HTTP server on :8178.
+# OpenAI-compatible endpoint: POST /inference (multipart file=...).
+services:
+  whisper:
+    image: ghcr.io/ggml-org/whisper.cpp:main
+    container_name: myalter-stt
+    ports:
+      - "8178:8080"
+    volumes:
+      - whisper-models:/models
+    command: >
+      ./build/bin/whisper-server
+      --model /models/ggml-base.en.bin
+      --host 0.0.0.0 --port 8080
+    restart: unless-stopped
+
+volumes:
+  whisper-models:
